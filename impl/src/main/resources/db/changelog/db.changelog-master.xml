@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                   http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.27.xsd">
+
+    <changeSet id="1-create-car-table" author="codex">
+        <createTable tableName="car">
+            <column name="id" type="BIGINT">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="model" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="status" type="VARCHAR(64)">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="2-seed-cars" author="codex">
+        <insert tableName="car">
+            <column name="id" valueNumeric="1"/>
+            <column name="model" value="Tesla Model 3"/>
+            <column name="status" value="AVAILABLE"/>
+        </insert>
+        <insert tableName="car">
+            <column name="id" valueNumeric="2"/>
+            <column name="model" value="Toyota Corolla"/>
+            <column name="status" value="AVAILABLE"/>
+        </insert>
+    </changeSet>
+</databaseChangeLog>
