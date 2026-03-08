@@ -1,11 +1,10 @@
 package car.carshering.impl.service;
 
 import car.carshering.api.dto.CarDto;
-import org.springframework.context.MessageSource;
+import car.carshering.localization.service.LocalizedMessageService;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 
 @Service
@@ -16,10 +15,11 @@ public class CarService {
             2L, "Toyota Corolla"
     );
 
-    private final MessageSource messageSource;
+    private final LocalizedMessageService localizedMessageService;
 
-    public CarService(MessageSource messageSource) {
-        this.messageSource = messageSource;
+    public CarService(LocalizedMessageService localizedMessageService) {
+        this.localizedMessageService = localizedMessageService;
+
     }
 
     public List<CarDto> getCars() {
@@ -30,8 +30,8 @@ public class CarService {
 
     public CarDto getCar(Long carId, String localeCode) {
         String model = CAR_MODELS.getOrDefault(carId, "Unknown model");
-        Locale locale = Locale.forLanguageTag(localeCode);
-        String status = messageSource.getMessage("car.status.available", null, locale);
+        String status = localizedMessageService.getMessage("car.status.available", localeCode);
+
         return new CarDto(carId, model, status);
     }
 }

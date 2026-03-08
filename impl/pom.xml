@@ -20,6 +20,16 @@
       <artifactId>carshering-api</artifactId>
       <version>${project.version}</version>
     </dependency>
+    <dependency>
+      <groupId>car.carshering</groupId>
+      <artifactId>carshering-localization</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>car.carshering</groupId>
+      <artifactId>carshering-liquibase</artifactId>
+      <version>${project.version}</version>
+    </dependency>
 
     <dependency>
       <groupId>org.springframework.boot</groupId>
