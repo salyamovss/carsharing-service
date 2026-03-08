@@ -7,6 +7,11 @@
 - `localization` — локализация и сервис сообщений.
 - `liquibase` — миграции базы данных.
 - `helm/carshering-impl` — Helm chart для деплоя.
+Проект перестроен на модульную микросервисную схему Maven:
+
+- `api` — контрактный слой (интерфейсы REST API и DTO).
+- `impl` — реализация сервиса и бизнес-логика.
+- `helm/carshering-impl` — Helm chart для деплоя в Kubernetes.
 
 ## Технологии
 
@@ -15,6 +20,8 @@
 - Spring Boot
 - Liquibase
 - i18n (resource bundles)
+- Spring Boot (REST)
+- Локализация (resource bundles)
 
 ## Сборка и тесты
 
@@ -22,7 +29,7 @@
 ./mvnw test
 ```
 
-## Запуск
+## Запуск сервиса
 
 ```bash
 ./mvnw -pl impl spring-boot:run
@@ -32,3 +39,9 @@
 
 - `GET /api/v1/cars`
 - `GET /api/v1/cars/{locale}/{carId}`
+## REST API
+
+- `GET /api/v1/cars`
+- `GET /api/v1/cars/{locale}/{carId}`
+
+Пример локали: `ru`, `en`.

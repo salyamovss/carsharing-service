@@ -19,6 +19,7 @@ public class CarService {
 
     public CarService(LocalizedMessageService localizedMessageService) {
         this.localizedMessageService = localizedMessageService;
+
     }
 
     public List<CarDto> getCars() {
@@ -30,6 +31,7 @@ public class CarService {
     public CarDto getCar(Long carId, String localeCode) {
         String model = CAR_MODELS.getOrDefault(carId, "Unknown model");
         String status = localizedMessageService.getMessage("car.status.available", localeCode);
+
         return new CarDto(carId, model, status);
     }
 }
