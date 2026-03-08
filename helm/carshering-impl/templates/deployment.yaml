@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "carshering-impl.fullname" . }}
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      app: {{ include "carshering-impl.name" . }}
+  template:
+    metadata:
+      labels:
+        app: {{ include "carshering-impl.name" . }}
+    spec:
+      containers:
+        - name: {{ include "carshering-impl.name" . }}
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          ports:
+            - containerPort: {{ .Values.service.port }}
+          env:
+            - name: DB_URL
+              value: {{ .Values.env.dbUrl | quote }}
+            - name: DB_USER
+              value: {{ .Values.env.dbUser | quote }}
+            - name: DB_PASSWORD
+              value: {{ .Values.env.dbPassword | quote }}
+            - name: SERVER_PORT
+              value: {{ .Values.service.port | quote }}
