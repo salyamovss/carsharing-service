@@ -1,0 +1,15 @@
+replicaCount: 1
+
+image:
+  repository: carshering/carshering-impl
+  pullPolicy: IfNotPresent
+  tag: latest
+
+service:
+  type: ClusterIP
+  port: 8080
+
+env:
+  dbUrl: jdbc:postgresql://postgres:5432/carshering
+  dbUser: carshering
+  dbPassword: carshering
